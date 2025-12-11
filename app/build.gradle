@@ -61,4 +61,5 @@ dependencies {
 //    implementation "com.github.jaikeerthick:Composable-Graphs:1.2.3"
 //    implementation 'co.yml:ycharts:2.1.0'
     implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+    implementation "androidx.core:core-splashscreen:1.0.0"
 }

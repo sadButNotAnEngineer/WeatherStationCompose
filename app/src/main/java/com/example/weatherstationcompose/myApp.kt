@@ -71,6 +71,7 @@ class MyApp: Application() {
                 pressure.value = temp3.toList()
             if (temp4.isNotEmpty())
                 temperatureBMA.value = temp4.toList()
+            Log.d("MySocket", "done")
             while (!readRequest)
                 Thread.sleep(500)
         }
