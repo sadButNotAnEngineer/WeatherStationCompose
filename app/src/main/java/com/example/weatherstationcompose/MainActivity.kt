@@ -3,7 +3,6 @@ package com.example.weatherstationcompose
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,6 +27,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -36,6 +36,10 @@ import com.github.mikephil.charting.data.LineDataSet
 import kotlinx.serialization.Serializable
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.charts.LineChart
+import com.github.mikephil.charting.components.AxisBase
+import com.github.mikephil.charting.formatter.ValueFormatter
+import java.time.Instant
+import java.util.TimeZone
 
 @Serializable
 object SelectionRoute
@@ -50,6 +54,7 @@ class MainActivity: ComponentActivity() {
     lateinit var navCtl: NavHostController
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         setContent {
             navCtl = rememberNavController()
@@ -134,6 +139,14 @@ class MainActivity: ComponentActivity() {
                 chart.xAxis.textColor = text
                 chart.axisLeft.textColor = text
                 chart.axisRight.isEnabled = false
+                chart.xAxis.labelRotationAngle = -45f
+                chart.xAxis.valueFormatter = object: ValueFormatter(){
+                    override fun getAxisLabel(value: Float, axis: AxisBase?): String {
+                        val time = Instant.ofEpochSecond(value.toLong()+(application as MyApp).t0)
+                            .atZone(TimeZone.getDefault().toZoneId())
+                        return "%d.%d %02d:%02d".format(time.dayOfMonth, time.monthValue, time.hour, time.minute)
+                    }
+                }
 //                chart.legend.isEnabled = false
                 chart.legend.textColor = text
                 chart.description.isEnabled = false
@@ -176,6 +189,14 @@ class MainActivity: ComponentActivity() {
                 chart.xAxis.textColor = text
                 chart.axisLeft.textColor = text
                 chart.axisRight.isEnabled = false
+                chart.xAxis.labelRotationAngle = -45f
+                chart.xAxis.valueFormatter = object: ValueFormatter(){
+                    override fun getAxisLabel(value: Float, axis: AxisBase?): String {
+                        val time = Instant.ofEpochSecond(value.toLong()+(application as MyApp).t0)
+                            .atZone(TimeZone.getDefault().toZoneId())
+                        return "%d.%d %02d:%02d".format(time.dayOfMonth, time.monthValue, time.hour, time.minute)
+                    }
+                }
                 chart.legend.isEnabled = false
                 chart.description.isEnabled = false
                 return@AndroidView chart
@@ -210,6 +231,14 @@ class MainActivity: ComponentActivity() {
                 chart.xAxis.textColor = text
                 chart.axisLeft.textColor = text
                 chart.axisRight.isEnabled = false
+                chart.xAxis.labelRotationAngle = -45f
+                chart.xAxis.valueFormatter = object: ValueFormatter(){
+                    override fun getAxisLabel(value: Float, axis: AxisBase?): String {
+                        val time = Instant.ofEpochSecond(value.toLong()+(application as MyApp).t0)
+                            .atZone(TimeZone.getDefault().toZoneId())
+                        return "%d.%d %02d:%02d".format(time.dayOfMonth, time.monthValue, time.hour, time.minute)
+                    }
+                }
                 chart.legend.isEnabled = false
                 chart.description.isEnabled = false
                 return@AndroidView chart

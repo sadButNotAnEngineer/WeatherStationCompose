@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     id("org.jetbrains.kotlin.plugin.serialization") version "2.2.21" apply true
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -62,4 +63,8 @@ dependencies {
 //    implementation 'co.yml:ycharts:2.1.0'
     implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
     implementation "androidx.core:core-splashscreen:1.0.0"
+    implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
+    implementation("com.firebaseui:firebase-ui-auth:9.0.0")
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.android.gms:play-services-auth:21.4.0")
 }

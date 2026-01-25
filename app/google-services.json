@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "617927834832",
+    "project_id": "bloat-93c6a",
+    "storage_bucket": "bloat-93c6a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:617927834832:android:26367b8e8c14a2e0c632d5",
+        "android_client_info": {
+          "package_name": "com.example.weatherstationcompose"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCR76BZkwGanUCstIr_dfZ_igbpXtzTkXw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

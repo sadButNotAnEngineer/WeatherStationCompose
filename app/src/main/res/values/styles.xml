@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <!-- Set the splash screen background, animated icon, and animation
         duration. -->
-        <item name="windowSplashScreenBackground">@color/purple_500</item>
+<!--        <item name="duration">10</item>-->
+<!--        <item name="android:duration">102</item>-->
+        <item name="windowSplashScreenBackground">#0000FF</item>
 
         <!-- Use windowSplashScreenAnimatedIcon to add a drawable or an animated
              drawable. One of these is required. -->
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_round</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/cloud_cropped_for_splash</item>
+
         <!-- Required for animated icons. -->
-<!--        <item name="windowSplashScreenAnimationDuration">100</item>-->
+        <item name="windowSplashScreenAnimationDuration">100</item>
 
         <!-- Set the theme of the Activity that directly follows your splash
         screen. This is required. -->
